@@ -1118,6 +1118,12 @@
 
 <script>(function () {
 
+  /* Tracking parameters added by Instagram and other apps (utm_*, fbclid, igsh...) are removed from the address bar, so a copied link stays short and clean. */
+  try {
+    var qs0 = new URLSearchParams(location.search), dirty0 = false;
+    Array.from(qs0.keys()).forEach(function (k) { if (/^(utm_.*|fbclid|igshid|igsh|gclid|ref_src|mc_cid|mc_eid|si)$/i.test(k)) { qs0.delete(k); dirty0 = true; } });
+    if (dirty0) { var q0 = qs0.toString(); history.replaceState(null, '', location.pathname + (q0 ? '?' + q0 : '') + location.hash); }
+  } catch (x) {}
   /* On a refresh, always start again at the top (no restored scroll position, no section hash). */
   try {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -1295,6 +1301,7 @@
       { id: 'U8qk_egBGIE', c: 'France', t: 'Au-delà des Lumières — Saint-Maur-des-Fossés - Danz Film' }
     ]},
     { id: 'fashion', title: 'Fashion', about: '', items: [
+      { id: 'JtAieRdG4gc', c: 'France', t: 'Andromedre campagne DBB' },
       { id: 'wixWz7zTNe4', c: 'France', t: 'Andromède DBB' },
       { id: 'xlKOeS2dYiQ', c: 'France', t: 'Zayne DBB' },
       { id: 'hQMMTLWILFo', c: 'France', t: 'Soola DBB' },
@@ -2334,7 +2341,9 @@
     if (p) openImage(p.dataset.src, p.dataset.title, p);
   });
   /* The address bar follows the category that was clicked (menu or "See more"), so the link can be copied and shared */
+  var HASH_ALIAS = { 'au-dela-des-lumieres': 'audela' };
   function setHash(id) {
+    id = HASH_ALIAS[id] || id;
     try { history.replaceState(null, '', id && id !== 'top' ? '#' + id : location.pathname + location.search); } catch (x) {}
   }
   document.addEventListener('click', function (e) {
@@ -2496,6 +2505,7 @@
   (function () {
     var m = /^#([a-z][a-z0-9-]*)$/.exec(location.hash);
     if (!m || m[1] === 'top') return;
+    if (m[1] === 'audela') m[1] = 'au-dela-des-lumieres';
     var secEl = document.getElementById(m[1]);
     if (!secEl || !secEl.matches || !secEl.matches('section.cat')) return;
     function go() {
